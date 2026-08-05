@@ -47,12 +47,17 @@
         </nav>
                 
                 <main>
-                    <div class="action-buttons">
-                        <button class="btn-primary">Adicionar Item</button>
-                        <button class="btn-secondary">Finalizar Compra</button>
-                    </div>
-                    
                     <p class="total-bar">TOTAL : R$ 20,00</p>
+                    <div class="action-buttons">
+                        <button class="btn-finish">Finalizar Compra</button>
+                    </div>
+
+                    <div class="inputs-section">
+                        <input type="text" placeholder="item">
+                        <input type="tel" placeholder="valor">
+                        <input type="tel" class="input-quantidade" placeholder="QTD">
+                        <button class="btn-add">adicionar</button>
+                    </div>
                     
                     <div class="shopping-list">
                         
@@ -61,7 +66,7 @@
                             <h3 class="completed-divider">Concluído</h3>
                             <div class="completed-item" >
                                 <i data-lucide="check"></i>
-                                <p>Pata de Dente</p>
+                                <p>Pasta de Dente</p>
                                 <p>VALOR: R$ 10,00</p>
                                 <p>QTD.</p>
                                 <p>2</p>

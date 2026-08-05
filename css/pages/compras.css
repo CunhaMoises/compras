@@ -13,16 +13,26 @@
     padding: 15px;
 }
 
+.total-bar {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.7rem;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
 .action-buttons {
     display: flex;
     gap: 10px;
     margin-bottom: 15px;
 }
 
-.btn-primary, .btn-secondary {
+.btn-finish {
+    background-color: #bf5d4e; /* Vermelho queimado */
     flex: 1;
     height: 32px;
-    border: none;
+    border: 1px black solid;
     border-radius: 16px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -31,21 +41,38 @@
     text-transform: none;
 }
 
-.btn-primary {
-    background-color: #4fa092; /* Verde-água */
+.inputs-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 30px;
 }
 
-.btn-secondary {
-    background-color: #bf5d4e; /* Vermelho queimado */
+input {
+    border-radius: 9px;
+    border: 1px black solid;
+    margin: 0 5px 0 7px;
+    height: 1.7rem;
+    width: 5rem;
+    padding: 12px;
 }
 
-.total-bar {
+.input-quantidade {
+    width: 3.3rem;
+    margin-right: 20px;
+}
+
+.btn-add {
+    background-color: #69db7c; /* Vermelho queimado */
+    flex: 1;
+    height: 32px;
+    border-radius: 16px;
+    border: 1px black solid;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #333;
-    font-size: 0.7rem;
-    text-align: center;
-    text-transform: uppercase;
-    margin-bottom: 10px;
+    color: white;
+    cursor: pointer;
+    text-transform: none;
 }
 
 /* Lista de Compras Ativa */
@@ -69,7 +96,7 @@
 
 .completed-item {
     padding: 8px 15px;
-    margin: 8px 15px;
+    margin: 8px 5px;
     background-color: #cdd4da;
     border-radius: 8px;
     color: #1e3a5f;
