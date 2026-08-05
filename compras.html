@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/variables.css">
+
+    <link rel="stylesheet" href="./css/pages/compras.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+</head>
+<body>
+    <div class="device-frame" id="tela-compras">
+            <header>
+                <i data-lucide="menu" class="menu-hamburguer"></i>
+                <h1>Compras</h1>
+            </header>
+             <!-- Overlay -->
+        <div class="overlay"></div>
+
+        <!-- Menu lateral -->
+        <nav class="sidebar">
+
+            <div class="menu-itens" >
+                <a href="index.html">
+                    <i data-lucide="house"></i>
+                    Home
+                </a>
+            </div>
+
+            <div class="menu-itens" >
+                <a href="compras.html">
+                    <i data-lucide="shopping-cart"></i>
+                    Compras
+                </a>
+            </div>
+
+            <div class="menu-itens" >
+                <a href="historico.html">
+                    <i data-lucide="history"></i>
+                    Histórico
+                </a>
+            </div>
+
+        </nav>
+                
+                <main>
+                    <div class="action-buttons">
+                        <button class="btn-primary">Adicionar Item</button>
+                        <button class="btn-secondary">Finalizar Compra</button>
+                    </div>
+                    
+                    <p class="total-bar">TOTAL : R$ 20,00</p>
+                    
+                    <div class="shopping-list">
+                        
+                        <!-- Seção Concluído -->
+                        <div class="completed-section">
+                            <h3 class="completed-divider">Concluído</h3>
+                            <div class="completed-item" >
+                                <i data-lucide="check"></i>
+                                <p>Pata de Dente</p>
+                                <p>VALOR: R$ 10,00</p>
+                                <p>QTD.</p>
+                                <p>2</p>
+                                <i data-lucide="trash-2" class="trash"></i>
+                            </div>
+                            <div class="completed-item">
+                                <i data-lucide="check"></i>
+                                Arroz
+                            </div>
+                            
+                        </div>
+                    </div>
+                </main>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="./js/pages/global.js"></script>
+</body>
+</html>
