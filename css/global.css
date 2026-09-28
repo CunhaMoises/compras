@@ -82,3 +82,7 @@ header {
     align-items: center;
     width: 10em;
 }
+
+a {
+    text-decoration: none;
+}

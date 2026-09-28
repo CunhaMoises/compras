@@ -63,6 +63,7 @@ input {
 }
 
 .btn-add {
+    padding: 7px;
     background-color: #69db7c; /* Vermelho queimado */
     flex: 1;
     height: 32px;
@@ -109,10 +110,10 @@ input {
 
 .completed-item i { font-size: 0.7rem; }
 
-.trash {
-    width: 18px; height: 18px;
-    border: none; border-radius: 3px;
-    color: white; font-weight: bold; font-size: 0.8rem;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
+#trash {
     margin-left: auto;
+}
+
+.capitalize {
+    text-transform: capitalize;
 }

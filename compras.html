@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="Pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="./css/global.css">
     <link rel="stylesheet" href="./css/variables.css">
-
     <link rel="stylesheet" href="./css/pages/compras.css">
+
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    
+    <script type="module" src="./js/pages/compras.js"></script>
+    <script  type="module" src="./js/api.js"></script>
     
 </head>
 <body>
@@ -53,10 +57,12 @@
                     </div>
 
                     <div class="inputs-section">
-                        <input type="text" placeholder="item">
-                        <input type="tel" placeholder="valor">
-                        <input type="tel" class="input-quantidade" placeholder="QTD">
-                        <button class="btn-add">adicionar</button>
+                        <form id="form-item">
+                            <input type="text" id="item" placeholder="item">
+                            <input type="tel" id="valor" placeholder="valor">
+                            <input type="tel" id="quantidade" class="input-quantidade" placeholder="QTD">
+                            <button class="btn-add">adicionar</button>
+                        </form>
                     </div>
                     
                     <div class="shopping-list">
@@ -64,17 +70,12 @@
                         <!-- Seção Concluído -->
                         <div class="completed-section">
                             <h3 class="completed-divider">Concluído</h3>
-                            <div class="completed-item" >
-                                <i data-lucide="check"></i>
-                                <p>Pasta de Dente</p>
-                                <p>VALOR: R$ 10,00</p>
-                                <p>QTD.</p>
-                                <p>2</p>
-                                <i data-lucide="trash-2" class="trash"></i>
-                            </div>
+                            <div class="lista"></div>
+                            
                             <div class="completed-item">
                                 <i data-lucide="check"></i>
                                 Arroz
+                                <i data-lucide="trash"></i>
                             </div>
                             
                         </div>
@@ -84,6 +85,9 @@
     <script>
         lucide.createIcons();
     </script>
+    
+    <script src="https://unpkg.com/inputmask"></script>
     <script src="./js/pages/global.js"></script>
+    
 </body>
 </html>
