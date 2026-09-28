@@ -86,6 +86,7 @@ async function listarItens () {
     try {
         carrinhoId
         const lista = document.querySelector('.lista')
+        const total = document.querySelector('.total-bar')
         
         const resposta = await fetch(`https://compras-api-31i6.onrender.com/api/carrinho/item/${carrinhoId}`, {
             method: "GET",
@@ -93,6 +94,7 @@ async function listarItens () {
         })
         const dados = await resposta.json()
 
+        // lista os itens do carrinho
         lista.innerHTML = ""
         dados.itens.forEach(item => {
             lista.innerHTML += `
@@ -106,6 +108,14 @@ async function listarItens () {
                 </div>
             `
         });
+
+        // formata o total para moeda
+        const totalFormatado = dados.total.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+        });
+
+        total.innerHTML = `TOTAL : R$ ${totalFormatado}`
 
     } catch (erro) {
         console.error(erro)
