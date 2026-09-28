@@ -11,6 +11,7 @@ const config = {
     "x-user-id": userID
     }
 }
+let carrinhoId;
 
 const svgCheck = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg>'
 
@@ -35,7 +36,7 @@ async function adicionarItem() {
         let item = document.getElementById('item')
         let valor = document.getElementById('valor')
         let quantidade = document.getElementById('quantidade')
-        const lista = document.querySelector('.lista')
+        
 
         if (item.value == '') {
             return item.style.borderColor = "red"
@@ -71,23 +72,46 @@ async function adicionarItem() {
         })
 
         const dados = await resposta.json()
+        carrinhoId = dados.carrinho_id
 
-        lista.innerHTML += `
-            <div class="completed-item">
-                ${svgCheck}
-                <p class = "capitalize">${dados.nome}</p>
-                <p>VALOR: R$ ${dados.preco}</p>
-                <p>QTD.</p>
-                <p>${dados.quantidade}</p>
-                ${svgTrash}
-            </div>
-        `       
+        
         
         document.getElementById("form-item").reset()
     } catch (erro) {
         console.error(erro)
     }
 }
+
+async function listarItens () {
+    try {
+        carrinhoId
+        const lista = document.querySelector('.lista')
+        
+        const resposta = await fetch(`https://compras-api-31i6.onrender.com/api/carrinho/item/${carrinhoId}`, {
+            method: "GET",
+            ...config,
+        })
+        const dados = await resposta.json()
+
+        lista.innerHTML = ""
+        dados.itens.forEach(item => {
+            lista.innerHTML += `
+                <div class="completed-item">
+                    ${svgCheck}
+                    <p class = "capitalize">${item.nome}</p>
+                    <p>VALOR: R$ ${item.preco}</p>
+                    <p>QTD.</p>
+                    <p>${item.quantidade}</p>
+                    ${svgTrash}
+                </div>
+            `
+        });
+
+    } catch (erro) {
+        console.error(erro)
+    }
+}
 export {
-    adicionarItem
+    adicionarItem,
+    listarItens
 }
