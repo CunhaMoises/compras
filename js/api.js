@@ -140,9 +140,22 @@ async function removerItens (idItem) {
     }
 
 }
+
+async function finalizarCarrinho () {
+    try {
+        const resposta = await fetch('https://compras-api-31i6.onrender.com/api/carrinho/finalizar', {
+            method: "PATCH",
+            ...config,
+        })
+
+    } catch (erro) {
+        console.error(erro)
+    }
+}
 export {
     adicionarItem,
     listarItens,
     removerItens,
+    finalizarCarrinho,
 }
 
