@@ -15,7 +15,6 @@ menuBtn.addEventListener("click", () => {
 
     menu.classList.toggle("active");
     overlay.classList.toggle("active");
-    console.log('ola')
 
 });
 

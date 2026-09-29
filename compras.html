@@ -58,9 +58,9 @@
 
                     <div class="inputs-section">
                         <form id="form-item">
-                            <input type="text" id="item" placeholder="item">
-                            <input type="tel" id="valor" placeholder="valor">
-                            <input type="tel" id="quantidade" class="input-quantidade" placeholder="QTD">
+                            <input type="text" id="item" placeholder="item" maxlength="11">
+                            <input type="tel" id="valor" placeholder="valor" maxlength="9">
+                            <input type="tel" id="quantidade" class="input-quantidade" placeholder="QTD" maxlength="3">
                             <button class="btn-add">adicionar</button>
                         </form>
                     </div>
@@ -70,14 +70,7 @@
                         <!-- Seção Concluído -->
                         <div class="completed-section">
                             <h3 class="completed-divider">Concluído</h3>
-                            <div class="lista"></div>
-                            
-                            <div class="completed-item">
-                                <i data-lucide="check"></i>
-                                Arroz
-                                <i data-lucide="trash"></i>
-                            </div>
-                            
+                            <div class="lista"></div>                            
                         </div>
                     </div>
                 </main>
