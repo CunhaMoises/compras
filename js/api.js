@@ -152,6 +152,7 @@ async function finalizarCarrinho () {
         console.error(erro)
     }
 }
+
 export {
     adicionarItem,
     listarItens,

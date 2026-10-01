@@ -64,7 +64,7 @@ input {
 
 .btn-add {
     padding: 7px;
-    background-color: #69db7c; /* Vermelho queimado */
+    background-color: #69db7c;
     flex: 1;
     height: 32px;
     border-radius: 16px;
@@ -117,3 +117,22 @@ input {
 .capitalize {
     text-transform: capitalize;
 }
+
+.finalizar {
+    position: fixed;
+    top: 19%;
+    left: 11%;
+    width: 300px;
+    height: 22%;
+    background: #69db7c;
+    color: black;
+    border: 0.1px black solid;
+    border-radius: 10%;
+    z-index: 1000;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    transform: translatey(-200%); 
+    transition: transform .3s ease;
+}
+

@@ -4,6 +4,7 @@ import { removerItens } from '../api.js'
 import { finalizarCarrinho } from '../api.js'
 const lista = document.querySelector('.lista')
 const finalizar = document.querySelector('.btn-finish')
+const aviso = document.querySelector('.finalizar')
 
 const form = document.getElementById("form-item")
 
@@ -27,10 +28,16 @@ lista.addEventListener('click', async (evento) => {
 });
 
 finalizar.addEventListener('click', async ()=> {
-    await finalizarCarrinho()
+
+    //await finalizarCarrinho()
+    aviso.style.transform = 'translatey(100%)'
+    setTimeout( ()=> {
+        aviso.style.transform = 'translatey(-200%)'
+    },3000)
+
+    
+
 })
-
-
 
 
 

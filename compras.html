@@ -17,11 +17,11 @@
 </head>
 <body>
     <div class="device-frame" id="tela-compras">
-            <header>
-                <i data-lucide="menu" class="menu-hamburguer"></i>
-                <h1>Compras</h1>
-            </header>
-             <!-- Overlay -->
+        <header>
+            <i data-lucide="menu" class="menu-hamburguer"></i>
+            <h1>Compras</h1>
+        </header>
+            <!-- Overlay -->
         <div class="overlay"></div>
 
         <!-- Menu lateral -->
@@ -49,31 +49,32 @@
             </div>
 
         </nav>
+        <div class="finalizar">Compra finalizada com sucesso!</div>
                 
-                <main>
-                    <p class="total-bar">TOTAL : R$ 00,00</p>
-                    <div class="action-buttons">
-                        <button class="btn-finish">Finalizar Compra</button>
-                    </div>
+        <main>
+            <p class="total-bar">TOTAL : R$ 00,00</p>
+            <div class="action-buttons">
+                <button class="btn-finish">Finalizar Compra</button>
+            </div>
 
-                    <div class="inputs-section">
-                        <form id="form-item">
-                            <input type="text" id="item" placeholder="item" maxlength="11">
-                            <input type="tel" id="valor" placeholder="valor" maxlength="9">
-                            <input type="tel" id="quantidade" class="input-quantidade" placeholder="QTD" maxlength="3">
-                            <button class="btn-add">adicionar</button>
-                        </form>
-                    </div>
-                    
-                    <div class="shopping-list">
-                        
-                        <!-- Seção Concluído -->
-                        <div class="completed-section">
-                            <h3 class="completed-divider">Concluído</h3>
-                            <div class="lista"></div>                            
-                        </div>
-                    </div>
-                </main>
+            <div class="inputs-section">
+                <form id="form-item">
+                    <input type="text" id="item" placeholder="item" maxlength="11">
+                    <input type="tel" id="valor" placeholder="valor" maxlength="9">
+                    <input type="tel" id="quantidade" class="input-quantidade" placeholder="QTD" maxlength="3">
+                    <button class="btn-add">adicionar</button>
+                </form>
+            </div>
+            
+            <div class="shopping-list">
+                
+                <!-- Seção Concluído -->
+                <div class="completed-section">
+                    <h3 class="completed-divider">Concluído</h3>
+                    <div class="lista"></div>                            
+                </div>
+            </div>
+        </main>
     </div>
     <script>
         lucide.createIcons();
