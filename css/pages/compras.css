@@ -24,13 +24,14 @@
 
 .action-buttons {
     display: flex;
+    justify-content: center;
     gap: 10px;
     margin-bottom: 15px;
 }
 
 .btn-finish {
+    width: 50%;
     background-color: #bf5d4e; /* Vermelho queimado */
-    flex: 1;
     height: 32px;
     border: 1px black solid;
     border-radius: 16px;
@@ -43,7 +44,7 @@
 
 .inputs-section {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     margin: 30px 0 30px;
 }
@@ -74,6 +75,10 @@ input {
     color: white;
     cursor: pointer;
     text-transform: none;
+}
+
+.btn-add:active {
+    background-color: red;
 }
 
 /* Lista de Compras Ativa */
@@ -114,6 +119,10 @@ input {
     margin-left: auto;
 }
 
+.lixeira:active {
+    background-color: gray;
+}
+
 .capitalize {
     text-transform: capitalize;
 }
@@ -136,3 +145,31 @@ input {
     transition: transform .3s ease;
 }
 
+@media (max-width: 376px) {
+    #form-item {
+        display: flex;
+    }
+}
+
+@media (min-width: 327px) and (max-width: 364px) {
+    #form-item {
+        margin-left: 25px;
+        display: block;
+    }
+    .btn-add {
+        width: 90%;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 326px) {
+    #form-item {
+        margin-left: 25px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .btn-add {
+        width: 90%;
+        margin-top: 20px;
+    }
+}
