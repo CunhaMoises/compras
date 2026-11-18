@@ -3,14 +3,19 @@
     margin: 0;
     padding: 0;
     /* Fonte Poppins (removendo serifa) - aproximação do estilo da imagem */
-    font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    font-family: 'Poppins', sans-serif;
+    -webkit-font-smoothing: antialiased; /* Deixa as bordas da letra bem lisinhas */
 }
 .background {
     width: 100%;
     min-height: 80vh;  
     background-color: #ecf0f3;
     gap: 30px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased; /* Deixa as bordas da letra bem lisinhas */
 }
 
 header {

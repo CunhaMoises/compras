@@ -1,15 +1,12 @@
-let userID = localStorage.getItem("userID")
 
-if(!userID) {
-    userID = crypto.randomUUID()
-    localStorage.setItem("userID", userID)
-}
 const config = {
     headers: {
     "Content-Type": "application/json",
-    "x-user-id": userID
     }
 }
+
+const API_URL = 'http://localhost:8080'
+/*const PROD_URL = 'https://compras-api-31i6.onrender.com'
 
 let carrinhoId;
 const finalizar = document.querySelector('.btn-finish')
@@ -23,19 +20,18 @@ let inputQtd = document.getElementById('quantidade')
 
 //formata a entrada do input
 Inputmask({
-    alias: 'numeric',
-    digits: 2,
-    radixPoint: ',',
-    groupSeparator: '.',
-    numericInput: true,
-    autoGroup: false,
-    digitsOptional: false,
-    placeholder: '0'
+    alias: 'numeric',      // tipo numérico
+    digits: 2,             // quantas casas decimais
+    radixPoint: ',',       // separador decimal
+    groupSeparator: '.',   // separador por milhar
+    numericInput: true,    // igual a caixa eletrônico
+    autoGroup: false,      // agrupa automaticamente os milhares
+    digitsOptional: false, // casas decimais preenchidas automatiamente
+    placeholder: '0',      // palceholder 0
+    allowMinus: false      // proibe numeros negativos
 }).mask(inputValor, inputQtd);
 
 //finalizar.disabled = true
-
-
 
 async function adicionarItem() {
     try {
@@ -68,8 +64,9 @@ async function adicionarItem() {
         valorValue = parseFloat(valorValue.replace(/\./g,"").replace(",","."))
         quantidadeValue = parseFloat(quantidadeValue.replace(/\./g,"").replace(",","."))
         
-        const resposta = await fetch('https://compras-api-31i6.onrender.com/api/carrinho/item', {
+        const resposta = await fetch('${API_URL}/api/carrinho/item', {
             method: "POST",
+            credentials: 'include',
             ...config,
             body: JSON.stringify({
                 nome:item.value,
@@ -102,8 +99,9 @@ async function listarItens () {
         const lista = document.querySelector('.lista')
         const total = document.querySelector('.total-bar')
         
-        const resposta = await fetch(`https://compras-api-31i6.onrender.com/api/carrinho/item/${carrinhoId}`, {
+        const resposta = await fetch(`${API_URL}/api/carrinho/item/${carrinhoId}`, {
             method: "GET",
+            credentials: 'include',
             ...config,
         })
         const dados = await resposta.json()
@@ -155,8 +153,9 @@ async function carregar() {
         const lista = document.querySelector('.lista')
         const total = document.querySelector('.total-bar')
 
-        const resposta = await fetch(`https://compras-api-31i6.onrender.com/api/carrinho/ativo`, {
+        const resposta = await fetch(`${API_URL}/api/carrinho/ativo`, {
             method: "GET",
+            credentials: 'include',
             ...config,
         })
 
@@ -194,8 +193,9 @@ async function limparCarrinho() {
         const total = document.querySelector('.total-bar')
         const lista = document.querySelector('.lista')
 
-        const resposta = await fetch(`https://compras-api-31i6.onrender.com/api/carrinho/limpar`, {
+        const resposta = await fetch(`${API_URL}/api/carrinho/limpar`, {
             method: "DELETE",
+            credentials: 'include',
             ...config,
         })
         
@@ -211,8 +211,9 @@ async function limparCarrinho() {
 
 async function removerItens (idItem) {
     try {
-        const resposta = await fetch(`https://compras-api-31i6.onrender.com/api/carrinho/item/${idItem}`, {
+        const resposta = await fetch(`${API_URL}/api/carrinho/item/${idItem}`, {
             method: "DELETE",
+            credentials: 'include',
             ...config,
         })
 
@@ -231,8 +232,9 @@ async function finalizarCarrinho () {
     try {
         const lista = document.querySelector('.lista')
         const total = document.querySelector('.total-bar')
-        const resposta = await fetch('https://compras-api-31i6.onrender.com/api/carrinho/finalizar', {
+        const resposta = await fetch('http://localhost:8080/api/carrinho/finalizar', {
             method: "PATCH",
+            credentials: 'include',
             ...config,
         })
 
@@ -254,8 +256,9 @@ async function finalizarCarrinho () {
 
 async function procurarCarrinho () {
     try {
-        const resposta = await fetch('https://compras-api-31i6.onrender.com/api/carrinho', {
+        const resposta = await fetch('http://localhost:8080/api/carrinho', {
             method: "GET",
+            credentials: 'include',
             ...config,
         })
 
@@ -269,15 +272,69 @@ async function procurarCarrinho () {
     } catch (erro) {
         console.error(erro)
     }
+} */
+
+async function cadastrar () {
+    try {
+        let nome = document.getElementById('nome')
+        let email = document.getElementById('email')
+        let senha = document.getElementById('senha')
+        let p_email = document.querySelector('.p-email')
+
+        if (nome.value == '') {
+            return nome.style.borderColor = "red"
+        } 
+
+        if (email.value == '') {
+            return email.style.borderColor = "red"                
+        }
+
+        if (senha.value == '') {
+            return senha.style.borderColor = "red"            
+        }
+
+        nome.style.borderColor = "black"
+        email.style.borderColor = "black"
+        senha.style.borderColor = "black"
+
+        const resposta = await fetch('http://localhost:8080/api/cadastro', {
+            method: "POST",
+            credentials: 'include',
+            ...config,
+            body: JSON.stringify({
+                nome:nome.value,
+                email:email.value,
+                senha: senha.value
+            })
+        })
+
+        const dados = await resposta.json()
+
+        console.log('dados: ', dados)
+
+        if (dados.erro === 'email ja cadastrado!') {
+            p_email.innerHTML = 'E-mail ja cadastrado!'
+            p_email.style.display = 'block'
+            p_email.style.margin = '2% 0'
+            p_email.style.color = 'red'
+            email.style.marginBottom = '2px'
+
+        }
+
+        document.getElementById("form-item").reset()
+    } catch (error) {
+        console.error(error)
+    }
 }
 
 export {
-    adicionarItem,
+    cadastrar
+    /*adicionarItem,
     listarItens,
     carregar,
     removerItens,
     limparCarrinho,
     finalizarCarrinho,
-    procurarCarrinho,
+    procurarCarrinho,*/
 }
 

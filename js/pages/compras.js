@@ -1,4 +1,4 @@
-import { adicionarItem } from '../api.js'
+/*import { adicionarItem } from '../api.js' 
 import { listarItens } from '../api.js'
 import { removerItens } from '../api.js'
 import { limparCarrinho } from '../api.js'
@@ -14,7 +14,7 @@ const valor = document.getElementById('valor')
 const quantidade = document.getElementById('quantidade')
 
 const form = document.getElementById("form-item")
-
+console.log('ola console')
 form.addEventListener('submit', async (event)=> {
     event.preventDefault()
     await adicionarItem()
@@ -24,7 +24,6 @@ form.addEventListener('submit', async (event)=> {
 
 document.addEventListener('DOMContentLoaded', async ()=> {
     await carregar()
-    console.log('alou alou galerinha')
 })
 
 lista.addEventListener('click', async (evento) => {
@@ -54,7 +53,7 @@ finalizar.addEventListener('click', async ()=> {
 
 })*/
 
-
+console.log('ola')
 
 
 
