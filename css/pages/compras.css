@@ -150,13 +150,13 @@ input {
 }
 
 @media (max-width: 376px) {
-    #form-item {
+    #form {
         display: flex;
     }
 }
 
 @media (min-width: 327px) and (max-width: 364px) {
-    #form-item {
+    #form {
         margin-left: 25px;
         display: block;
     }
@@ -167,7 +167,7 @@ input {
 }
 
 @media (max-width: 326px) {
-    #form-item {
+    #form {
         margin-left: 25px;
         display: flex;
         flex-wrap: wrap;

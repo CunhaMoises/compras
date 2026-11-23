@@ -1,12 +1,11 @@
-
 const config = {
     headers: {
     "Content-Type": "application/json",
     }
 }
 
-const API_URL = 'http://localhost:8080'
-/*const PROD_URL = 'https://compras-api-31i6.onrender.com'
+const API_URL = 'http://127.0.0.1:8080'
+/*const PROD_URL = 'https://compras-api-31i6.onrender.com'*/
 
 let carrinhoId;
 const finalizar = document.querySelector('.btn-finish')
@@ -15,21 +14,7 @@ const finalizar = document.querySelector('.btn-finish')
 const svgCheck = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>'
 
 const svgTrash = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'
-let inputValor = document.getElementById('valor')
-let inputQtd = document.getElementById('quantidade')
 
-//formata a entrada do input
-Inputmask({
-    alias: 'numeric',      // tipo numérico
-    digits: 2,             // quantas casas decimais
-    radixPoint: ',',       // separador decimal
-    groupSeparator: '.',   // separador por milhar
-    numericInput: true,    // igual a caixa eletrônico
-    autoGroup: false,      // agrupa automaticamente os milhares
-    digitsOptional: false, // casas decimais preenchidas automatiamente
-    placeholder: '0',      // palceholder 0
-    allowMinus: false      // proibe numeros negativos
-}).mask(inputValor, inputQtd);
 
 //finalizar.disabled = true
 
@@ -64,7 +49,7 @@ async function adicionarItem() {
         valorValue = parseFloat(valorValue.replace(/\./g,"").replace(",","."))
         quantidadeValue = parseFloat(quantidadeValue.replace(/\./g,"").replace(",","."))
         
-        const resposta = await fetch('${API_URL}/api/carrinho/item', {
+        const resposta = await fetch(`${API_URL}/api/carrinho/item`, {
             method: "POST",
             credentials: 'include',
             ...config,
@@ -77,6 +62,10 @@ async function adicionarItem() {
 
         const dados = await resposta.json()
         
+        if (resposta.status === 401) {
+            return window.location.href = '/sessaoExpirada.html'
+        }
+
         if(!resposta.ok) {
             throw new Error(dados.erro);
             
@@ -84,10 +73,10 @@ async function adicionarItem() {
 
         carrinhoId = dados.carrinho_id
 
+
         // finalizar.disabled = false
         
-        
-        document.getElementById("form-item").reset()
+        document.getElementById("form-compras").reset()
     } catch (erro) {
         console.error(erro)
     }
@@ -198,6 +187,10 @@ async function limparCarrinho() {
             credentials: 'include',
             ...config,
         })
+
+        if (resposta.status === 401) {
+            return window.location.href = '/sessaoExpirada.html'
+        }
         
         const dados = await resposta.json()
         console.log(dados)
@@ -217,8 +210,14 @@ async function removerItens (idItem) {
             ...config,
         })
 
+        if (resposta.status === 401) {
+            return window.location.href = '/sessaoExpirada.html'
+        }
+
         if(!resposta.ok) {
-            throw new Error(dados.erro);
+            throw new Error(dados.erro, 'idItem: ', idItem);
+
+
             
         }
         
@@ -228,7 +227,7 @@ async function removerItens (idItem) {
 
 }
 
-async function finalizarCarrinho () {
+/*async function finalizarCarrinho () {
     try {
         const lista = document.querySelector('.lista')
         const total = document.querySelector('.total-bar')
@@ -280,24 +279,31 @@ async function cadastrar () {
         let email = document.getElementById('email')
         let senha = document.getElementById('senha')
         let p_email = document.querySelector('.p-email')
+        let p_senha = document.querySelector('.p-senha')
 
         if (nome.value == '') {
-            return nome.style.borderColor = "red"
+            return nome.classList.add('erro')
         } 
 
         if (email.value == '') {
-            return email.style.borderColor = "red"                
+            return email.classList.add('erro')     
         }
 
         if (senha.value == '') {
-            return senha.style.borderColor = "red"            
+            return senha.classList.add('erro')
         }
 
-        nome.style.borderColor = "black"
-        email.style.borderColor = "black"
-        senha.style.borderColor = "black"
+        nome.classList.remove('erro')
+        email.classList.remove('erro')
+        senha.classList.remove('erro')
 
-        const resposta = await fetch('http://localhost:8080/api/cadastro', {
+        if (/\s/.test(senha.value)) {
+            p_senha.innerHTML = "A senha não pode conter espaços.";
+            p_senha.style.color = "red";
+            return
+        } 
+
+        const resposta = await fetch(`${API_URL}/api/cadastro`, {
             method: "POST",
             credentials: 'include',
             ...config,
@@ -311,6 +317,12 @@ async function cadastrar () {
         const dados = await resposta.json()
 
         console.log('dados: ', dados)
+        
+        if(dados.erro === 'Preencha os campos corretamente!') {
+            p_senha.innerHTML = 'Preencha os campos corretamente!'
+            p_senha.style.marginBottom = '5%'
+            p_senha.style.color = 'red'
+        }
 
         if (dados.erro === 'email ja cadastrado!') {
             p_email.innerHTML = 'E-mail ja cadastrado!'
@@ -321,20 +333,91 @@ async function cadastrar () {
 
         }
 
-        document.getElementById("form-item").reset()
+       
+            
+        
+
+
+        if(resposta.ok) {
+            console.log('resposta ok')
+            
+            window.location.href = 'compras.html'
+        }
+
+        console.log('senha: ',senha.value)
+
+        
+
+        document.getElementById("form-cadastro").reset()
     } catch (error) {
         console.error(error)
     }
 }
 
+async function login () {
+  
+    let email = document.getElementById('email')
+    let senha = document.getElementById('senha')
+    let p_senha = document.querySelector('.p-senha')
+    let form = document.getElementById('form-login')
+    
+
+    if (email.value == '') {
+        return email.style.borderColor = "red"                
+    }
+
+    if (senha.value == '') {
+        return senha.style.borderColor = "red"            
+    }
+
+    email.style.borderColor = "black"
+    senha.style.borderColor = "black"
+
+    const resposta = await fetch(`${API_URL}/api/login`, {
+        method: "POST",
+        credentials: 'include',
+        ...config,
+        body : JSON.stringify({
+            email: email.value,
+            senha : senha.value
+        })
+    })
+
+    const dados = await resposta.json()
+
+    console.log(dados)
+    console.log(p_senha)
+
+    if(dados.erro === 'Usuario ou senha inválidos!') {
+        p_senha.innerHTML = 'Usuario ou senha inválidos!'
+        p_senha.style.display = 'block'
+        p_senha.style.color = 'red'
+        p_senha.style.margin = '2% 0 3% 11%'
+        senha.style.marginBottom = '2px'
+    }
+
+    if(dados.message === 'usuario logado!') {
+
+        console.log('botao funcionando')
+        
+        
+        window.location.href = 'compras.html'
+    }
+
+        
+
+  
+}
+
 export {
-    cadastrar
-    /*adicionarItem,
+    cadastrar,
+    login,
+    adicionarItem,
     listarItens,
     carregar,
     removerItens,
     limparCarrinho,
-    finalizarCarrinho,
-    procurarCarrinho,*/
+    /*finalizarCarrinho,
+    procurarCarrinho*/
 }
 

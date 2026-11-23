@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/pages/cadastro.css">
+    <link rel="stylesheet" href="./css/global.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +30,7 @@
         <main class="device-frame">
             
             <div class= "large-card">
-                <form id="form-item">
+                <form id="form-cadastro">
                     <label  class="label">Nome</label>
                     <input type="text" id="nome" placeholder="Digite seu nome">
 
@@ -38,8 +39,12 @@
                     <p class="p-email"></p>
 
                     <label class="label">Senha</label>
-                    <input type="password" id="senha" class="input-quantidade" placeholder="Digite sua senha">
-                    <button class="btn">Cadastrar</button>
+                    <input type="password" id="senha" class="input-quantidade" minlength="6" placeholder="Digite sua senha">
+                    <p class="p-senha"></p>
+                    <button class="btn-cadastrar">
+                        <span class="btn-text">Cadastrar</span>
+                        <span class="spinner"></span>
+                    </button>
 
                     <div class="login-link">
                         <p>Já tem uma conta?</p>

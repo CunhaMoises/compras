@@ -85,7 +85,7 @@ header h1 {
     
 }
 
-#form-item {
+#form-cadastro {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -114,7 +114,7 @@ input {
     display: none;
 }
 
-.btn {
+.btn-cadastrar {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -136,4 +136,12 @@ input {
     justify-content: center;
     align-items: center;
     gap: 5px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.erro {
+    border-color: red;
 }
