@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/pages/compras.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <script src="https://unpkg.com/lucide@latest"></script>
 
     
@@ -18,13 +22,14 @@
 <body>
     <div class="device-frame" id="tela-compras">
         <header>
-            <!-- <i data-lucide="menu" class="menu-hamburguer"></i> -->
-            <h1>CalculaCompras.com</h1>
+            <!--<i data-lucide="menu" class="menu-hamburguer"></i> -->
+            <img src="./img/icone.png" alt=""> 
+            <h1>CalculaCompras</h1>
         </header>
             <!-- Overlay -->
         <div class="overlay"></div>
 
-        <!--  
+        
         <nav class="sidebar">
 
             <div class="menu-itens" >
@@ -48,21 +53,27 @@
                 </a>
             </div>
 
-        </nav> -->
+        </nav>
         <div class="finalizar">Compra finalizada com sucesso!</div>
                 
         <main>
             <p class="total-bar">TOTAL : R$ 00,00</p>
             <div class="action-buttons">
-                <button class="btn-finish">Finalizar Compra</button>
+                <button  type="submit" class="finish">
+                    <span class="btn-text">Finalizar Compras</span>
+                    <span class="spinner"></span>
+                </button>
             </div> 
 
             <div class="inputs-section">
-                <form id="form-item">
+                <form id="form-compras">
                     <input type="text" id="item" placeholder="item">
                     <input type="tel" id="valor" placeholder="valor" maxlength="9">
                     <input type="tel" id="quantidade" class="input-quantidade" placeholder="QTD" maxlength="3">
-                    <button class="btn-add">adicionar</button>
+                    <button class="btn ">
+                        <span class="btn-text">Adicionar</span>
+                        <span class="spinner"></span>
+                    </button>
                 </form>
             </div>
             

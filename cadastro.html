@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/pages/cadastro.css">
+    <link rel="stylesheet" href="./css/global.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="./img/icone.png">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script type="module" src="/js/pages/cadastro.js"></script>
+    <script type="module" src="/js/api.js"></script>
+    <title>Cadastro</title>
+</head>
+<body>
+    <div class="background">
+        
+        <header>
+            <img src="./img/icone.png" alt=""> 
+            <h1>Cadastro</h1>
+        </header>
+                    
+        <main class="device-frame">
+            
+            <div class= "large-card">
+                <form id="form-cadastro">
+                    <label  class="label">Nome</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome">
+
+                    <label  class="label">E-mail</label>
+                    <input type="email" id="email" placeholder="Digite seu E-mail" required >
+                    <p class="p-email"></p>
+
+                    <label class="label">Senha</label>
+                    <input type="password" id="senha" class="input-quantidade" minlength="6" placeholder="Digite sua senha">
+                    <p class="p-senha"></p>
+
+                    <label class="label">Confirme a senha</label>
+                    <input type="password" id="confirmar-senha" class="input-quantidade" minlength="6" placeholder="Digite sua senha">
+                    <p class="p-confirmar-senha"></p>
+                    <button class="btn">
+                        <span class="btn-text">Cadastrar</span>
+                        <span class="spinner"></span>
+                    </button>
+
+                    <div class="login-link">
+                        <p>Já tem uma conta?</p>
+                        <a href="login.html">Entrar</a>
+                    </div>
+                </form>
+                
+                
+            </div>
+            
+            
+            
+        </main>
+        
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/inputmask"></script>
+
+</body>
+</html>
