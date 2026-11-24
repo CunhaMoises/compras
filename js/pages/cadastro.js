@@ -1,5 +1,6 @@
 const form = document.getElementById('form-cadastro')
-const btn = document.querySelector('.btn-cadastrar')
+const btn = document.querySelector('.btn')
+
 import { cadastrar } from '../api.js'
 import { loading } from '../loading.js'
 

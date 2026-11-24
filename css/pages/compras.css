@@ -13,6 +13,18 @@
     padding: 15px;
 }
 
+img {
+    width: 5rem;
+}
+
+header h1 {
+    font-family: 'Inter', 'Poppins', sans-serif;
+    margin-right: auto;
+    margin-left: -3%;
+    font-size: 2.3rem;
+    font-weight: 500;
+}
+
 .total-bar {
     font-weight: 600;
     color: #333;
@@ -29,7 +41,7 @@
     margin-bottom: 15px;
 }
 
-.btn-finish {
+.finish {
     width: 50%;
     background-color: #bf5d4e; /* Vermelho queimado */
     height: 32px;
@@ -63,7 +75,7 @@ input {
     margin-right: 20px;
 }
 
-.btn-add {
+.btn {
     padding: 7px;
     background-color: #69db7c;
     flex: 1;
@@ -77,7 +89,7 @@ input {
     text-transform: none;
 }
 
-.btn-add:active {
+.btn:active {
     background-color: red;
 }
 
@@ -147,6 +159,32 @@ input {
     align-items: center;
     transform: translatey(-200%); 
     transition: transform .3s ease;
+}
+
+/* botao de loading */
+
+.spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 3px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.finish.loading .spinner {
+    display: inline-block;
+}
+
+.finish.loading .btn-text {
+    display: none;
 }
 
 @media (max-width: 376px) {

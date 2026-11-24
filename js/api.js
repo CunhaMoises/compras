@@ -4,6 +4,8 @@ const config = {
     }
 }
 
+
+
 const API_URL = 'http://127.0.0.1:8080'
 /*const PROD_URL = 'https://compras-api-31i6.onrender.com'*/
 
@@ -100,8 +102,6 @@ async function listarItens () {
             
         }
 
-        console.log(dados)
-
         
 
         // lista os itens do carrinho
@@ -149,7 +149,6 @@ async function carregar() {
         })
 
         const dados = await resposta.json()
-        console.log(dados)
 
         lista.innerHTML = ""
         dados.itens.forEach(item => {
@@ -193,7 +192,7 @@ async function limparCarrinho() {
         }
         
         const dados = await resposta.json()
-        console.log(dados)
+
         total.innerHTML =  'TOTAL = R$ 0,00'
         lista.innerHTML = ''
 
@@ -278,8 +277,11 @@ async function cadastrar () {
         let nome = document.getElementById('nome')
         let email = document.getElementById('email')
         let senha = document.getElementById('senha')
+        let confirmar_senha = document.getElementById('confirmar-senha')
+
         let p_email = document.querySelector('.p-email')
         let p_senha = document.querySelector('.p-senha')
+        let p_confirmar_senha = document.querySelector('.p-confirmar-senha')
 
         if (nome.value == '') {
             return nome.classList.add('erro')
@@ -293,15 +295,30 @@ async function cadastrar () {
             return senha.classList.add('erro')
         }
 
+        if (confirmar_senha.value == '') {
+            return senha.classList.add('erro')
+        }
+
         nome.classList.remove('erro')
         email.classList.remove('erro')
         senha.classList.remove('erro')
 
+        // não permite espaço no campo senha
         if (/\s/.test(senha.value)) {
-            p_senha.innerHTML = "A senha não pode conter espaços.";
-            p_senha.style.color = "red";
+            p_senha.innerHTML = "A senha não pode conter espaços."
+            p_senha.style.color = "red"
+            p_senha.style.marginBottom = "3%"
             return
         } 
+
+        // verifica as senhas digitadas
+        if (confirmar_senha.value != senha.value) {
+            p_confirmar_senha.innerHTML = "As senhas digitadas são diferentes."
+            p_confirmar_senha.style.color = "red";
+            p_confirmar_senha.style.marginBottom = "3%"
+            p_confirmar_senha.style.marginLeft = "7%"
+            return
+        }
 
         const resposta = await fetch(`${API_URL}/api/cadastro`, {
             method: "POST",
@@ -315,8 +332,6 @@ async function cadastrar () {
         })
 
         const dados = await resposta.json()
-
-        console.log('dados: ', dados)
         
         if(dados.erro === 'Preencha os campos corretamente!') {
             p_senha.innerHTML = 'Preencha os campos corretamente!'
@@ -337,20 +352,110 @@ async function cadastrar () {
             
         
 
-
+        // redireciona a pagina
         if(resposta.ok) {
-            console.log('resposta ok')
+            sessionStorage.setItem("usuario_email", dados.usuario_email)
             
-            window.location.href = 'compras.html'
-        }
-
-        console.log('senha: ',senha.value)
-
-        
+            window.location.href = 'codigoLogin.html'
+        }        
 
         document.getElementById("form-cadastro").reset()
     } catch (error) {
         console.error(error)
+    }
+}
+
+async function verificarLogin () {
+    try {
+        const codigo = document.getElementById('codigo')
+        const p = document.getElementById('erro')
+        const emailStorage = sessionStorage.getItem("usuario_email")
+
+        const resposta = await fetch(`${API_URL}/api/cadastro/codigo`, {
+            method: "POST",
+            credentials: 'include',
+            ...config,
+            body:JSON.stringify({
+                codigo:codigo.value,
+                usuario_email:emailStorage
+            })
+        })
+
+        const dados = await resposta.json()
+
+        if(dados.erro === 'Código inválido!') {
+            p.innerHTML = 'Código inválido!'
+            p.style.display = 'block'
+            p.style.color = 'red'
+        }
+
+        if(dados.erro === 'Insira os dados corretamente!') {
+            p.innerHTML = 'Insira o código antes de enviar!'
+            p.style.display = 'block'
+            p.style.color = 'red'
+        }
+
+        
+
+        if (dados.erro === 'Código expirado, gere outro por favor!') {
+            p.innerHTML = 'Código expirado, gere outro por favor!'
+            p.style.display = 'block'
+            p.style.color = 'red'
+        }
+
+        if(resposta.ok) {
+            window.location.href = 'compras.html'
+        }
+
+    } catch (error) {
+        console.log('erro: ', error)
+    }
+} 
+
+async function reenviar () {
+    try {
+        const p = document.getElementById('erro')   
+        let p_timer = document.getElementById('timer')
+        const btn = document.querySelector('.btn')
+        const reenviarBtn = document.querySelector('.reenviar')
+        const inputCodigo = document.getElementById('codigo')
+
+        const emailStorage = sessionStorage.getItem("usuario_email")
+
+        const resposta = await fetch(`${API_URL}/api/cadastro/codigo/reenviar`, {
+            method: "POST",
+            credentials: 'include',
+            ...config,
+            body:JSON.stringify({
+                usuario_email:emailStorage
+            })
+        })
+
+        const dados = await resposta.json()
+
+        if(dados.erro === 'Numero de tentativas máxima atingida, tente novamente mais tarde') {
+            p.innerHTML = 'tente novamente mais tarde'
+            p.style.display = 'block'
+            p.style.color = 'red'
+            btn.disabled = true
+            reenviarBtn.disabled = true
+            inputCodigo.disabled = true
+            p_timer.innerHTML = '00:00'
+            throw dados.erro
+        }
+
+        if(resposta.ok) {
+            p.style.display = 'block'
+            p.innerHTML = 'código reenviado com sucesso!'
+            p.style.color = '#69db7c'
+        }
+
+
+        
+    } catch (error) {
+        console.error('erro: ', error)
+        throw error
+        
     }
 }
 
@@ -385,9 +490,6 @@ async function login () {
 
     const dados = await resposta.json()
 
-    console.log(dados)
-    console.log(p_senha)
-
     if(dados.erro === 'Usuario ou senha inválidos!') {
         p_senha.innerHTML = 'Usuario ou senha inválidos!'
         p_senha.style.display = 'block'
@@ -396,10 +498,7 @@ async function login () {
         senha.style.marginBottom = '2px'
     }
 
-    if(dados.message === 'usuario logado!') {
-
-        console.log('botao funcionando')
-        
+    if(dados.message === 'usuario logado!') {     
         
         window.location.href = 'compras.html'
     }
@@ -417,6 +516,8 @@ export {
     carregar,
     removerItens,
     limparCarrinho,
+    verificarLogin,
+    reenviar
     /*finalizarCarrinho,
     procurarCarrinho*/
 }

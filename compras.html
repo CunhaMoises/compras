@@ -22,8 +22,9 @@
 <body>
     <div class="device-frame" id="tela-compras">
         <header>
-            <i data-lucide="menu" class="menu-hamburguer"></i> 
-            <h1>CalculaCompras.com</h1>
+            <!--<i data-lucide="menu" class="menu-hamburguer"></i> -->
+            <img src="./img/icone.png" alt=""> 
+            <h1>CalculaCompras</h1>
         </header>
             <!-- Overlay -->
         <div class="overlay"></div>
@@ -58,7 +59,10 @@
         <main>
             <p class="total-bar">TOTAL : R$ 00,00</p>
             <div class="action-buttons">
-                <button class="btn-finish">Finalizar Compra</button>
+                <button  type="submit" class="finish">
+                    <span class="btn-text">Finalizar Compras</span>
+                    <span class="spinner"></span>
+                </button>
             </div> 
 
             <div class="inputs-section">
@@ -66,7 +70,7 @@
                     <input type="text" id="item" placeholder="item">
                     <input type="tel" id="valor" placeholder="valor" maxlength="9">
                     <input type="tel" id="quantidade" class="input-quantidade" placeholder="QTD" maxlength="3">
-                    <button class="btn-add ">
+                    <button class="btn ">
                         <span class="btn-text">Adicionar</span>
                         <span class="spinner"></span>
                     </button>

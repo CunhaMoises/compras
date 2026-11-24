@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/pages/codigoLogin.css">
+    <link rel="stylesheet" href="./css/global.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="./img/icone.png">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script type="module" src="/js/pages/codigoLogin.js"></script>
+    <title>Login</title>
+</head>
+<body>
+    <div class="background">
+        
+        <header>
+            <img src="./img/icone.png" alt=""> 
+            <h1>Login</h1>
+        </header>
+                    
+        <main class="device-frame">
+            
+            <div class= "large-card">
+                <form id="form-login">
+
+                    <label  class="label">Insira o código enviado para o E-mail</label>
+                    <input type="number" id="codigo" placeholder="Digite o código"  maxlength="6">
+                    <p id="erro">erro</p>
+                    <div class="timeDiv">
+                        <p id="timer">02:00</p>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <span class="btn-text">Entrar</span>
+                        <span class="spinner"></span>
+                    </button>
+
+
+                    <div class="login-link">
+                        <p>Não recebeu o código?</p>
+                        <button type="submit" class="reenviar">Reenviar</button>
+                    </div>
+                    <div class="login-link">
+                        <a href="cadastro.html">Mudar E-mail</a>
+                    </div>
+                </form>
+                
+                
+            </div>
+            
+            
+            
+        </main>
+        
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/inputmask"></script>
+
+</body>
+</html>

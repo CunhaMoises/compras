@@ -8,15 +8,15 @@ import { limparCarrinho } from '../api.js'
 import { procurarCarrinho } from '../api.js'*/
 
 const lista = document.querySelector('.lista')
-const finalizar = document.querySelector('.btn-finish')
-const aviso = document.querySelector('.finalizar')
+const finalizar = document.querySelector('.finish')
+
 
 
 const item = document.getElementById('item')
 const valor = document.getElementById('valor')
 const quantidade = document.getElementById('quantidade')
 const form = document.getElementById('form-compras')
-const btn = document.querySelector('.btn-add')
+const btn = document.querySelector('.btn')
 
 async function adicionarEListar () {
     await adicionarItem ()
@@ -48,19 +48,31 @@ document.addEventListener('DOMContentLoaded', async ()=> {
 lista.addEventListener('click', async (evento) => {
 
     const lixeira = evento.target.closest('.lixeira');
-    console.log(lixeira)
 
     if (!lixeira) return;
 
     const idItem = lixeira.dataset.id;
-    console.log(idItem)
 
     await removerItens(idItem);
     await listarItens()
 });
 
 finalizar.addEventListener('click', async ()=> {
-    await limparCarrinho()
+
+    try {
+            finalizar.classList.add('loading')
+            finalizar.disabled = true
+            await limparCarrinho()
+
+        } catch (error) {
+            console.error(error)
+
+        } finally {
+            finalizar.classList.remove('loading')
+            finalizar.disabled = false
+        }
+    
+    
 
 })
 /*finalizar.addEventListener('click', async ()=> {
