@@ -6,7 +6,7 @@ const config = {
 
 
 
-const API_URL = 'http://127.0.0.1:8080'
+const API_URL = 'https://compras-api-31i6.onrender.com'
 /*const PROD_URL = 'https://compras-api-31i6.onrender.com'*/
 
 let carrinhoId;
