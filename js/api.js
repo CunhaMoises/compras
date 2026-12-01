@@ -253,7 +253,7 @@ async function login () {
 
     if(dados.message === 'usuario logado!') {     
         
-        window.location.href = 'compras.html'
+        window.location.href = 'home.html'
     }
 
         
