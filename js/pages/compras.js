@@ -4,11 +4,12 @@ import { loading } from '../loading.js'
 import { carregar } from '../api.js'
 import { removerItens } from '../api.js'
 import { limparCarrinho } from '../api.js'
-/*import { finalizarCarrinho } from '../api.js'
-import { procurarCarrinho } from '../api.js'*/
+import { finalizarCarrinho } from '../api.js'
+import { procurarCarrinho } from '../api.js'
 
 const lista = document.querySelector('.lista')
 const finalizar = document.querySelector('.finish')
+
 
 
 
@@ -62,7 +63,7 @@ finalizar.addEventListener('click', async ()=> {
     try {
             finalizar.classList.add('loading')
             finalizar.disabled = true
-            await limparCarrinho()
+            await finalizarCarrinho()
 
         } catch (error) {
             console.error(error)
@@ -75,17 +76,6 @@ finalizar.addEventListener('click', async ()=> {
     
 
 })
-/*finalizar.addEventListener('click', async ()=> {
-    await finalizarCarrinho()
-    aviso.style.transform = 'translatey(100%)'
-    setTimeout( ()=> {
-        aviso.style.transform = 'translatey(-200%)'
-    },3000)
-
-    
-
-    console.log('ola')
-})*/
 
 
 
