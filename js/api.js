@@ -11,15 +11,14 @@ const API_URL = 'https://api.calculacompras.com.br'
 //cont API_URL = 'http://127.0.0.1:8080'
 
 let carrinhoId;
-const finalizar = document.querySelector('.btn-finish')
+const finalizar = document.querySelector('.finish')
 
 
 const svgCheck = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>'
-
 const svgTrash = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'
+const svgCalendar = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-days" aria-hidden="true" class="lucide lucide-calendar-days calendar"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>'
 
 
-//finalizar.disabled = true
 async function cadastrar () {
     try {
         let nome = document.getElementById('nome')
@@ -81,7 +80,7 @@ async function cadastrar () {
 
         const dados = await resposta.json()
 
-        console.log('dados: ', dados)
+        
         
         if(dados.erro === 'Preencha os campos corretamente!') {
             p_senha.innerHTML = 'Preencha os campos corretamente!'
@@ -267,6 +266,7 @@ async function adicionarItem() {
         let item = document.getElementById('item')
         let valor = document.getElementById('valor')
         let quantidade = document.getElementById('quantidade')
+        const mensagemLimiteCarrinho = document.querySelector('.mensagemLimiteCarrinho')
         
 
         if (item.value == '') {
@@ -310,15 +310,18 @@ async function adicionarItem() {
             return window.location.href = '/sessaoExpirada.html'
         }
 
+        if (dados.erro === 'Limite de 5 carrinhos finalizados atingido. Exclua um carrinho para criar outro.') {
+            mensagemLimiteCarrinho.innerHTML = 'Limite atingido, Exclua 1 carrinho.'
+        }
+
         if(!resposta.ok) {
             throw new Error(dados.erro);
+
             
         }
 
         carrinhoId = dados.carrinho_id
 
-
-        // finalizar.disabled = false
         
         document.getElementById("form-compras").reset()
     } catch (error) {
@@ -470,11 +473,13 @@ async function removerItens (idItem) {
 
 }
 
-/*async function finalizarCarrinho () {
+async function finalizarCarrinho () {
     try {
         const lista = document.querySelector('.lista')
         const total = document.querySelector('.total-bar')
-        const resposta = await fetch('http://localhost:8080/api/carrinho/finalizar', {
+        const aviso = document.querySelector('.finalizar')
+
+        const resposta = await fetch(`${API_URL}/api/carrinho/finalizar`, {
             method: "PATCH",
             credentials: 'include',
             ...config,
@@ -488,7 +493,11 @@ async function removerItens (idItem) {
 
         lista.innerHTML = ''
         total.innerHTML = 'TOTAL : R$ 00,00'
-        finalizar.disabled = true
+
+        aviso.style.transform = 'translatey(100%)'
+        setTimeout( ()=> {
+            aviso.style.transform = 'translatey(-200%)'
+        },2000)
 
 
     } catch (erro) {
@@ -509,12 +518,77 @@ async function procurarCarrinho () {
             throw new Error(dados.erro);
             
         }
-        console.log(dados.status)
 
     } catch (erro) {
         console.error(erro)
     }
-} */
+} 
+
+async function listarCarrinhos () {
+    try {
+
+        const card = document.querySelector('.history-card')
+
+        const resposta = await fetch(`${API_URL}/api/carrinho`, {
+            method: "GET",
+            credentials: 'include',
+            ...config,
+        })
+
+        const dados = await resposta.json()        
+
+        card.innerHTML = ""
+        dados.forEach(carrinho => {
+            card.innerHTML += `
+                <div class="card-main-row">
+                    <div class="item-left">
+                        <div class="icon-box bg-brown">
+                            ${svgCalendar}
+                        </div>
+                        <span class="item-name">${new Date(carrinho.createdAt).toLocaleDateString('pt-BR')}</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="total-label">Total = <strong>R$ ${carrinho.total}</strong></span>
+                        <button class="delete-btn"  data-id="${carrinho.id}"aria-label="Excluir">
+                        ${svgTrash}
+                        </button>
+                    </div>
+                </div>
+            `
+        })
+
+
+        
+        if(!resposta.ok) {
+            throw new Error(dados.erro);
+            
+        }
+
+    } catch (erro) {
+        console.error(erro)
+    }
+
+}
+
+async function removerCarrinho (idCarrinho) {
+    try {
+        const resposta = await fetch(`${API_URL}/api/carrinho/${idCarrinho}`, {
+            method: "DELETE",
+            credentials: 'include',
+            ...config,
+        })
+
+        const dados = await resposta.json()
+        
+        if(!resposta.ok) {
+            throw new Error(dados.erro);
+            
+        }
+
+    } catch (erro) {
+        console.error(erro)
+    }
+}
 
 
 
@@ -527,8 +601,11 @@ export {
     removerItens,
     limparCarrinho,
     verificarLogin,
-    reenviar
-    /*finalizarCarrinho,
-    procurarCarrinho*/
+    reenviar,
+    listarCarrinhos,
+    removerCarrinho,
+
+    finalizarCarrinho,
+    procurarCarrinho
 }
 

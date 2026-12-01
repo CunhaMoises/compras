@@ -2,12 +2,6 @@
     position: relative;
     z-index: 1;
 }
-.menu-hamburguer {
-    width: 2rem;
-    height: 3rem;
-    margin-right: 5%;
-    cursor: pointer;
-}
 
 #tela-compras main {
     padding: 15px;
@@ -15,14 +9,6 @@
 
 img {
     width: 5rem;
-}
-
-header h1 {
-    font-family: 'Inter', 'Poppins', sans-serif;
-    margin-right: auto;
-    margin-left: -3%;
-    font-size: 2.3rem;
-    font-weight: 500;
 }
 
 .total-bar {
@@ -43,7 +29,7 @@ header h1 {
 
 .finish {
     width: 50%;
-    background-color: #bf5d4e; /* Vermelho queimado */
+    background-color: #db371e;
     height: 32px;
     border: 1px black solid;
     border-radius: 16px;
@@ -125,9 +111,12 @@ input {
     
 }
 
-.completed-item i { font-size: 0.7rem; }
+.completed-item i { 
+    font-size: 0.7rem; 
+}
 
 .lixeira {
+    color: #db371e;
     margin-left: auto;
 }
 
@@ -146,7 +135,7 @@ input {
 .finalizar {
     position: fixed;
     top: 19%;
-    left: 11%;
+    left: 15%;
     width: 300px;
     height: 22%;
     background: #69db7c;
@@ -159,6 +148,12 @@ input {
     align-items: center;
     transform: translatey(-200%); 
     transition: transform .3s ease;
+}
+
+.mensagemLimiteCarrinho {
+    margin-left: 3.2rem;
+    margin-top: 1.6rem;
+    color: red;
 }
 
 /* botao de loading */

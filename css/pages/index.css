@@ -25,25 +25,9 @@
     box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
 }
 /* --- Cabeçalho e Rodapé Geral --- */
-header {
-    width: 100%;
-    height: 70px;
-    background-color: var(--cor-principal); /* Azul escuro */
-    color: white;
-    display: flex;
-    align-items: center;
-    padding: 0 15px;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-    margin-bottom: 15%;
-}
 
 .main {
     display: flex;
-}
-
-header h1 {
-    font-size: 1.6rem;
-    font-weight: 600;
 }
 
 .logo {
