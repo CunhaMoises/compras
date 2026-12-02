@@ -7,7 +7,7 @@ const config = {
 
 
 const API_URL = 'https://api.calculacompras.com.br'
-/*const PROD_URL = 'https://api.calculacompras.com.br/'*/
+/*const PROD_URL = 'https://api.calculacompras.com.br'*/
 //cont API_URL = 'http://127.0.0.1:8080'
 
 let carrinhoId;
@@ -63,7 +63,7 @@ async function cadastrar () {
             p_confirmar_senha.innerHTML = "As senhas digitadas são diferentes."
             p_confirmar_senha.style.color = "red";
             p_confirmar_senha.style.marginBottom = "3%"
-            p_confirmar_senha.style.marginLeft = "7%"
+            p_confirmar_senha.style.textAlign = "center"
             return
         }
 
@@ -135,6 +135,7 @@ async function verificarLogin () {
             p.innerHTML = 'Código inválido!'
             p.style.display = 'block'
             p.style.color = 'red'
+            p.style.textAlign = 'center'
             throw dados.erro
         }
 
@@ -142,6 +143,7 @@ async function verificarLogin () {
             p.innerHTML = 'Insira o código antes de enviar!'
             p.style.display = 'block'
             p.style.color = 'red'
+            p.style.textAlign = 'center'
             throw dados.erro
         }
 
@@ -151,6 +153,7 @@ async function verificarLogin () {
             p.innerHTML = 'Código expirado, gere outro por favor!'
             p.style.display = 'block'
             p.style.color = 'red'
+            p.style.textAlign = 'center'
             throw dados.erro
         }
 
@@ -494,10 +497,12 @@ async function finalizarCarrinho () {
         lista.innerHTML = ''
         total.innerHTML = 'TOTAL : R$ 00,00'
 
-        aviso.style.transform = 'translatey(100%)'
-        setTimeout( ()=> {
-            aviso.style.transform = 'translatey(-200%)'
-        },2000)
+        if (aviso) {
+            aviso.classList.add('is-visible');
+            setTimeout(() => {
+                aviso.classList.remove('is-visible');
+            }, 2000);
+        }
 
 
     } catch (erro) {
@@ -535,12 +540,13 @@ async function listarCarrinhos () {
             ...config,
         })
 
-        const dados = await resposta.json()        
+        const dados = await resposta.json()     
+        console.log('dados de listar carrinhos: ', dados)   
 
         card.innerHTML = ""
         dados.forEach(carrinho => {
             card.innerHTML += `
-                <div class="card-main-row">
+                <div class="card-main-row" data-id="${carrinho.id}">
                     <div class="item-left">
                         <div class="icon-box bg-brown">
                             ${svgCalendar}
@@ -548,12 +554,23 @@ async function listarCarrinhos () {
                         <span class="item-name">${new Date(carrinho.createdAt).toLocaleDateString('pt-BR')}</span>
                     </div>
                     <div class="item-right">
-                        <span class="total-label">Total = <strong>R$ ${carrinho.total}</strong></span>
-                        <button class="delete-btn"  data-id="${carrinho.id}"aria-label="Excluir">
+                        <span class="total-label">Total = <strong>R$ ${carrinho.total.toFixed(2).replace('.', ',')}</strong></span>
+                        <button class="delete-btn"  data-id="${carrinho.id}" aria-label="Excluir">
                         ${svgTrash}
                         </button>
                     </div>
                 </div>
+                <div class="completed-item">
+                <div class="itens1">
+                    <div class="headerItens">
+                        <p class = "capitalize">Item</p>
+                        <p>Valor</p>
+                        <p>QTD.</p>
+                        <p>Total</p>
+                    </div>
+                </div>
+                                
+            </div>
             `
         })
 
@@ -590,7 +607,93 @@ async function removerCarrinho (idCarrinho) {
     }
 }
 
+async function itensCarrinho(idCarrinho, completedEl) {
+    try {
+        const resposta = await fetch(`${API_URL}/api/carrinho/finalizado/${idCarrinho}`, {
+            method: "GET",
+            credentials: 'include',
+            ...config,
+        });
 
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(dados.erro);
+        }
+
+        const listaItensHtml = dados.itens.map(item => `
+            <div class="itens">
+                <p class="capitalize">${item.nome}</p>
+                <p>R$ ${item.preco.toFixed(2).replace('.', ',')}</p>
+                <p>${item.quantidade}</p>
+                <p>R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}</p>
+            </div>
+        `).join('');
+
+        const itens1 = completedEl.querySelector('.itens1');
+        itens1.innerHTML = `
+            <div class="headerItens">
+                <p class="capitalize">Item</p>
+                <p>Valor</p>
+                <p>QTD.</p>
+                <p>Total</p>
+            </div>
+            ${listaItensHtml}
+        `;
+    } catch (erro) {
+        console.error(erro);
+    }
+}
+/*async function itensCarrinho (idCarrinho) {
+    try {
+        
+        const seila = document.querySelector('.itens1')
+        const headerItens = document.querySelector('.headerItens')
+
+
+        const resposta = await fetch(`${API_URL}/api/carrinho/finalizado/${idCarrinho}`, {
+            method: "GET",
+            credentials: 'include',
+            ...config,
+        })
+            
+            
+        const dados = await resposta.json()
+
+        headerItens.style.display = 'flex'
+        
+        
+        console.log('dados do carrinho: ',dados)
+        console.log('sei la: ',seila)
+
+        dados.itens.forEach (item => {
+            seila.innerHTML += `
+                
+                <div class="itens">
+                    <p class = "capitalize">${item.nome}</p>
+                    <p>R$ ${item.preco}</p>
+                    <p>${item.quantidade}</p>
+                    <p>${item.preco*item.quantidade}</p>
+                </div>
+            
+            `
+
+        }) 
+
+        
+        
+        
+
+
+        if(!resposta.ok) {
+            throw new Error(dados.erro);
+                
+        }
+
+    } catch (erro) {
+        console.error(erro)
+    }
+}*/
 
 export {
     cadastrar,
@@ -606,6 +709,7 @@ export {
     removerCarrinho,
 
     finalizarCarrinho,
-    procurarCarrinho
+    procurarCarrinho,
+    itensCarrinho
 }
 

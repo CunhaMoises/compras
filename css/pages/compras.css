@@ -134,20 +134,28 @@ input {
 
 .finalizar {
     position: fixed;
-    top: 19%;
-    left: 15%;
-    width: 300px;
-    height: 22%;
+    top: 50%;
+    left: 50%;
+    width: min(300px, 85vw);
+    min-height: 120px;
+    padding: 16px 24px;
     background: #69db7c;
     color: black;
-    border: 0.1px black solid;
-    border-radius: 10%;
+    border: 1px solid black;
+    border-radius: 12px;
     z-index: 1000;
     display: grid;
-    justify-content: center;
-    align-items: center;
-    transform: translatey(-200%); 
-    transition: transform .3s ease;
+    place-items: center;
+    text-align: center;
+
+    /* Centralizado no X (-50%) e fora da tela por cima (-120vh) */
+    transform: translate(-50%, -120vh);
+    transition: transform 0.35s ease;
+}
+
+.finalizar.is-visible {
+    /* Mantém exatamente o mesmo X (-50%) e vai só para o centro vertical (-50%) */
+    transform: translate(-50%, -50%);
 }
 
 .mensagemLimiteCarrinho {
@@ -182,31 +190,80 @@ input {
     display: none;
 }
 
-@media (max-width: 376px) {
+@media (min-width: 376px) and (max-width: 390px) {
     #form {
         display: flex;
     }
+    .btn {
+        margin-left: 5.5rem;
+        width: 50%;
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    input {
+        margin-left: 1.7rem;
+    }
 }
 
-@media (min-width: 327px) and (max-width: 364px) {
-    #form {
-        margin-left: 25px;
-        display: block;
-    }
-    .btn-add {
-        width: 90%;
-        margin-top: 20px;
-    }
-}
 
-@media (max-width: 326px) {
+
+@media (min-width: 324px) and (max-width: 339px){
     #form {
-        margin-left: 25px;
         display: flex;
-        flex-wrap: wrap;
     }
-    .btn-add {
-        width: 90%;
-        margin-top: 20px;
+    .btn {
+        margin-left: 4.7rem;
+        width: 50%;
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    input {
+        margin-left: 0.9rem;
+    }
+}
+
+@media (min-width: 339px) and (max-width: 347px){
+    #form {
+        display: flex;
+    }
+    .btn {
+        margin-left: 4.7rem;
+        width: 50%;
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    input {
+        margin-left: 0.9rem;
+    }
+}
+
+@media (min-width: 348px) and (max-width: 376px){
+    #form {
+        display: flex;
+    }
+    .btn {
+        margin-left: 5rem;
+        width: 50%;
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    input {
+        margin-left: 1.7rem;
+    }
+}
+
+@media (min-width: 800px) and (max-width: 1500px) {
+    .finish {
+        width: 500px;
+    }
+}
+
+@media (min-width: 1501px) {
+    .finish {
+        width: 800px;
     }
 }

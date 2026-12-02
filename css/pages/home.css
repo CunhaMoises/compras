@@ -74,3 +74,27 @@
     color: inherit;
     
 }
+
+@media (max-width: 376px) {
+    header h1 {
+        margin-left: 2rem;
+        font-size: 25px;
+    }
+
+}
+
+@media (min-width: 630) and (max-width: 900px) {
+    .large-card {
+        width: 30rem;
+    }
+    header h1 {
+        margin-left: 2rem;
+    }
+}
+
+@media (min-width: 901px) {
+    .large-card {
+        width: 500px;
+        margin-top: 5%;
+    }
+}
