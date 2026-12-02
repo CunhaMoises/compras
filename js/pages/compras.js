@@ -58,24 +58,49 @@ lista.addEventListener('click', async (evento) => {
     await listarItens()
 });
 
-finalizar.addEventListener('click', async ()=> {
+
+const avisoFinalizar = document.querySelector('.finalizar');
+
+finalizar.addEventListener('click', async () => {
+    try {
+        finalizar.classList.add('loading');
+        finalizar.disabled = true;
+
+        await finalizarCarrinho();
+
+        // Mostra a mensagem centralizada após finalizar com sucesso
+        if (avisoFinalizar) {
+            avisoFinalizar.classList.add('is-visible');
+
+            setTimeout(() => {
+                avisoFinalizar.classList.remove('is-visible');
+            }, 2500); // some após 2,5s (opcional)
+        }
+    } catch (error) {
+        console.error(error);
+    } finally {
+        finalizar.classList.remove('loading');
+        finalizar.disabled = false;
+    }
+});
+/*finalizar.addEventListener('click', async ()=> {
 
     try {
-            finalizar.classList.add('loading')
-            finalizar.disabled = true
-            await finalizarCarrinho()
+        finalizar.classList.add('loading')
+        finalizar.disabled = true
+        await finalizarCarrinho()
 
-        } catch (error) {
-            console.error(error)
+    } catch (error) {
+        console.error(error)
 
-        } finally {
-            finalizar.classList.remove('loading')
-            finalizar.disabled = false
-        }
+    } finally {
+        finalizar.classList.remove('loading')
+        finalizar.disabled = false
+    }
     
     
 
-})
+})*/
 
 
 

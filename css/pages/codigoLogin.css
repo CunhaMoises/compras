@@ -94,6 +94,7 @@ header h1 {
 .label {
     margin-bottom: 2%;
     font-weight: 450;
+    text-align: center;
 }
 
 input {

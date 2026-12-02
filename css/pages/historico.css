@@ -26,6 +26,27 @@
 
 
 
+
+
+
+
+.itens1 {
+    justify-content: space-evenly;
+    padding: 8px 15px;
+    margin: 8px 5px;
+    background-color: #cdd4da;
+    border-radius: 8px;
+    color: #1e3a5f;
+    font-size: 0.8rem;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 5px;
+    border-radius: 12px;
+    box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.7), 2px 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* GEMINI */
 .history-list {
     padding: 16px;
     display: flex;
@@ -39,10 +60,10 @@
     border: 1px solid #E2E8F0;
     padding: 10px 14px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    }
+    margin-bottom: 10px;
+}
 
 .card-main-row {
-    margin-bottom: 20px;
     padding: 5px;
     background-color: #ffffff;
     border-radius: 12px;
@@ -50,7 +71,123 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    cursor: pointer;
+    margin-bottom: 10px;
 }
+
+
+/* Remove a margem extra do card-main-row logo antes de abrir o completed-item */
+.history-card .card-main-row:has(+ .completed-item.is-open) {
+    margin-bottom: 0;
+}
+
+.completed-item {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin: 0;
+    padding: 0;
+    transition:
+        grid-template-rows 0.3s ease,
+        margin 0.3s ease,
+        padding 0.3s ease;
+}
+
+.completed-item > * {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.completed-item.is-open {
+    grid-template-rows: 1fr;
+    margin-top: 6px;
+    margin-bottom: 10px;
+    padding: 8px 15px;
+}
+
+.completed-item {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transition:
+        grid-template-rows 0.3s ease,
+        opacity 0.2s ease,
+        margin-top 0.3s ease,
+        padding 0.3s ease;
+}
+
+/* Filho direto do grid precisa ter overflow: hidden */
+.completed-item > .completed-collapse {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.completed-item.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.completed-item.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 8px;
+    padding: 8px 15px;
+}
+
+.itens1 {
+    padding: 8px 10px;
+    margin: 4px 5px;
+    background-color: #cdd4da;
+    border-radius: 12px;
+    color: #1e3a5f;
+    font-size: 0.8rem;
+    box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.7), 2px 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.headerItens,
+.itens {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.8fr 1fr; /* Ajuste fino entre as colunas */
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+}
+
+.headerItens p,
+.itens p {
+    margin: 0;
+}
+
+/* 1ª coluna: Item */
+.headerItens p:nth-child(1),
+.itens p:nth-child(1) {
+    text-align: left;
+}
+
+/* 2ª coluna: Valor (centralizado) */
+.headerItens p:nth-child(2),
+.itens p:nth-child(2) {
+    text-align: center;
+}
+
+/* 3ª coluna: QTD. */
+.headerItens p:nth-child(3),
+.itens p:nth-child(3) {
+    text-align: center;
+}
+
+/* 4ª coluna: Total */
+.headerItens p:nth-child(4),
+.itens p:nth-child(4) {
+    text-align: right;
+}
+
 
 .item-left {
     display: flex;
@@ -132,3 +269,12 @@
     align-items: center;
     gap: 6px;
 }
+
+.completed-item i { 
+    font-size: 0.7rem; 
+}
+
+
+
+
+
