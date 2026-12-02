@@ -190,7 +190,7 @@ input {
     display: none;
 }
 
-@media (min-width: 376px) and (max-width: 390px) {
+@media (min-width: 376px) and (max-width: 386px) {
     #form {
         display: flex;
     }
