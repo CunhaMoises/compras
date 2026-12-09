@@ -5,7 +5,6 @@ const config = {
 }
 
 
-
 const API_URL = 'https://api.calculacompras.com.br'
 /*const PROD_URL = 'https://api.calculacompras.com.br'*/
 //cont API_URL = 'http://127.0.0.1:8080'
@@ -308,6 +307,9 @@ async function adicionarItem() {
         })
 
         const dados = await resposta.json()
+
+        console.log(dados)
+        console.log('carrinho_id: ', dados.carrinho_id)
         
         if (resposta.status === 401) {
             return window.location.href = '/sessaoExpirada.html'
@@ -355,7 +357,7 @@ async function listarItens () {
 
         // lista os itens do carrinho
         lista.innerHTML = ""
-        dados.itens.forEach(item => {
+        dados.itens.reverse().forEach(item => {
             lista.innerHTML += `
                 <div class="completed-item">
                     ${svgCheck}
@@ -401,7 +403,7 @@ async function carregar() {
         const dados = await resposta.json()
 
         lista.innerHTML = ""
-        dados.itens.forEach(item => {
+        dados.itens.reverse().forEach(item => {
             lista.innerHTML += `
                 <div class="completed-item">
                     ${svgCheck}
@@ -415,9 +417,10 @@ async function carregar() {
                     
                 </div>
             `
+
+            total.innerHTML = `TOTALe = R$ ${dados.total}`
         });
 
-        total.innerHTML = `TOTAL = R$ ${dados.total}`
 
 
 
@@ -461,6 +464,8 @@ async function removerItens (idItem) {
             ...config,
         })
 
+        const dados = await resposta.json()
+
         if (resposta.status === 401) {
             return window.location.href = '/sessaoExpirada.html'
         }
@@ -488,6 +493,9 @@ async function finalizarCarrinho () {
             ...config,
         })
 
+        if (resposta.status === 401) {
+            return window.location.href = '/sessaoExpirada.html'
+        }        
        
         if(!resposta.ok) {
             throw new Error(dados.erro);
