@@ -430,32 +430,6 @@ async function carregar() {
     }
 }
 
-async function limparCarrinho() {
-    try {
-        const total = document.querySelector('.total-bar')
-        const lista = document.querySelector('.lista')
-
-        const resposta = await fetch(`${API_URL}/api/carrinho/limpar`, {
-            method: "DELETE",
-            credentials: 'include',
-            ...config,
-        })
-
-        if (resposta.status === 401) {
-            return window.location.href = '/sessaoExpirada.html'
-        }
-        
-        const dados = await resposta.json()
-
-        total.innerHTML =  'TOTAL = R$ 0,00'
-        lista.innerHTML = ''
-
-    } catch (error) {
-        console.error (error)
-        throw error
-    }
-}
-
 async function removerItens (idItem) {
     try {
         const resposta = await fetch(`${API_URL}/api/carrinho/item/${idItem}`, {
@@ -517,25 +491,6 @@ async function finalizarCarrinho () {
         console.error(erro)
     }
 }
-
-async function procurarCarrinho () {
-    try {
-        const resposta = await fetch('http://localhost:8080/api/carrinho', {
-            method: "GET",
-            credentials: 'include',
-            ...config,
-        })
-
-        
-        if(!resposta.ok) {
-            throw new Error(dados.erro);
-            
-        }
-
-    } catch (erro) {
-        console.error(erro)
-    }
-} 
 
 async function listarCarrinhos () {
     try {
@@ -652,56 +607,7 @@ async function itensCarrinho(idCarrinho, completedEl) {
         console.error(erro);
     }
 }
-/*async function itensCarrinho (idCarrinho) {
-    try {
-        
-        const seila = document.querySelector('.itens1')
-        const headerItens = document.querySelector('.headerItens')
 
-
-        const resposta = await fetch(`${API_URL}/api/carrinho/finalizado/${idCarrinho}`, {
-            method: "GET",
-            credentials: 'include',
-            ...config,
-        })
-            
-            
-        const dados = await resposta.json()
-
-        headerItens.style.display = 'flex'
-        
-        
-        console.log('dados do carrinho: ',dados)
-        console.log('sei la: ',seila)
-
-        dados.itens.forEach (item => {
-            seila.innerHTML += `
-                
-                <div class="itens">
-                    <p class = "capitalize">${item.nome}</p>
-                    <p>R$ ${item.preco}</p>
-                    <p>${item.quantidade}</p>
-                    <p>${item.preco*item.quantidade}</p>
-                </div>
-            
-            `
-
-        }) 
-
-        
-        
-        
-
-
-        if(!resposta.ok) {
-            throw new Error(dados.erro);
-                
-        }
-
-    } catch (erro) {
-        console.error(erro)
-    }
-}*/
 
 export {
     cadastrar,
@@ -710,14 +616,11 @@ export {
     listarItens,
     carregar,
     removerItens,
-    limparCarrinho,
     verificarLogin,
     reenviar,
     listarCarrinhos,
     removerCarrinho,
-
     finalizarCarrinho,
-    procurarCarrinho,
     itensCarrinho
 }
 
